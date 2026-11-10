@@ -1,4 +1,4 @@
-### ``(-/--)t``, ``(-/--)time``, ``(-/--)cto``
+## ``(-/--)t``, ``(-/--)time``, ``(-/--)cto``
 
 The ``--time`` command is a command you will probably see fairly high in terms of this software, this driver stack, and all ``.ks*`` files. 
 
