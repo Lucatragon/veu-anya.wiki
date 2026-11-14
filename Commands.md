@@ -50,7 +50,7 @@ Example:
     Factor 4, Section 4, Time 4 4, Speed 120, Offset 200
     F0 wC, F1 wF, F2 wC, F3 wF
     F0 bb 3, 000 fff
-    F0 fn allow timestamp{method: measure period beat}&action{notechange=pref}
+    F0 fn allow timestamp{method: measure period beat end}&action{notechange=pref}
 ```
 
 And now let's try making a chart!
@@ -75,3 +75,16 @@ To change a note by 100 hertz (which is 256 in hexadecimal, 255 is FF), normally
 Subtraction with ``notechange=pref`` is done by sacrificing another byte and typing N0100, or N100 if the thousands is 0 and you can save a byte.
 
 ### Other things that can be in ``timestamp{} include``:
+* ``method: hertz``, which allows you to set the timestamp to be what would mimic lossless audio at 48 kHz, at the same time, it is 20% bigger than WAV if you do this, however it can surprisingly be pretty damn lightweight if say, you have ``Time 8 4`` (which creates 16 measures per newline) and 80% of the song ends up being ``0000x10``.
+* ``method: .output``, which outputs the current ``timestamp{}`` method that is right now set, which by default if not configured is ``measure period beat``.
+* ``method: measure period beat``, which makes the music in the DAW left to right, top to bottom.
+* ``method: inverse-measure period beat``, which makes the music in the DAW right to left, top to bottom.
+* ``method: inverse-beat period measure``, which makes the music in the DAW top to bottom, left to right, which is inspired by some Taiwanese and Hong Konk writing styles in which they write top to bottom, right to left.
+*  ``method: beat``, which makes the music in the DAW top to bottom, like Etterna or ArrowVortex, which are like DanceDanceRevolution.
+* ``method: inverse-beat``, which makes the music in the DAW bottom to top, similar to Guitar Hero.
+* ``method: inverse-beat type=line morph=fade&archin&archout piano``, which makes the music in the DAW bottom to top, with different instruments playing notes in the position they would be on a piano, snapping onto the grid, with different notes next to each other appearing like they are linked. Without ``piano``, it serves the same sort of animation style for notes as Arcaea, a mobile rhythm game. 
+* ``method: inverse-funnel.hertz``, which makes the music in the DAW move from the inside of a funnel outward, with the 12 o'clock position being 0 Hertz, and 20 000 Hz or more being the 12 o'clock position again.
+* ``method: inverse-funnel.channel``, which makes the music in the DAW move like ``inverse-funnel.hertz``, except the 12 o'clock position is the 0th Factor (the first instrument).
+* ***with the above two scripts, you can remove ``inverse-`` from the argument and get the opposite effect.***
+
+These are literally all ``methods`` whose only purpose is to be visually appealing to all audiences.
