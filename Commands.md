@@ -113,7 +113,9 @@ It __***can***__ do virtually everything. Here's an example:
     Factor 1
     fn.code is zzz
     fn.clo[a](--t(ms.x).output).output
-    fn.opt[a](if.this(--t(timestamp(method: measure period note).output& conv.divided 1000) & last.output <= 0.400 & parameters.last.operator = phase.fade.iW).true,action(sudo output battery percentage 'using preffered methods' is true).hertz --> iW.currentNote & var.i.Bat = last.output)
+    fn.opt[a](if.this(--t(timestamp(method: measure period note).output& conv.divided 1000) & last.output 
+<= 0.400 & parameters.last.operator = phase.fade.iW).true,action(sudo output battery percentage 'using 
+preffered methods' is true).hertz --> iW.currentNote & var.i.Bat = last.output)
 ```
 
 Now, whenever we call ``fn.clo``, it will notify the DAW of the output of an action, which in this case, it is asking ``--t`` what the current millisecond is, without the second (meaning 1m 42.420s outputs "420").
@@ -121,7 +123,9 @@ Now, whenever we call ``fn.clo``, it will notify the DAW of the output of an act
 ``fn.opt`` does a lot of different things though! Thankfully, you don't have to be a nerd to read it!
 
 ```
-    fn.opt[a](if.this(--t(timestamp(method: measure period note).output & conv.divided 1000) & last.output <= 0.400 & parameters.last.operator i= phase.fade.iW).true,action(sudo output battery percentage 'using preffered methods' is true).hertz --> iW.currentNote & var.i.Bat = last.output)
+    fn.opt[a](if.this(--t(timestamp(method: measure period note).output & conv.divided 1000) & last.output 
+<= 0.400 & parameters.last.operator i= phase.fade.iW).true,action(sudo output battery percentage 'using 
+preffered methods' is true).hertz --> iW.currentNote & var.i.Bat = last.output)
 
 Let's say phase fade needs 1 note to fully execute, and the current timestamp is 00H 01M 42S 420M.
 
