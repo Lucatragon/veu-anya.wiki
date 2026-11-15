@@ -101,11 +101,11 @@ You will be able to trigger ``DAW mode`` viewing in Kiri Player by going to ``[i
 
 Literally virtually anything can be an action. 
 
-"Virtually anything"? Yes, if ``veu kiri regex {serves.type OR is.type OR output.type IS action. OR slave.action}, frog``, where ``frog`` is the command, it can be inside of a function.
+"Virtually anything"? Yes, if ``veu kiri regex {serves.type OR is.type OR output.type IS action. OR slave.action}, frog``, where ``frog`` is the command, and it outputs ``fn: true``, it can be inside of a function, and it is technically a standalone function.
 
 ### What are the parameters of an action? Surely it can't do everything?
 
-It can do virtually everything. Here's an example:
+It __***can***__ do virtually everything. Here's an example:
 
 ```
 !Information
