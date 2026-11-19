@@ -8,5 +8,5 @@ Fedora:
 ``sudo dnf install google-noto-emoji-color-fonts``
 
 Other distros: 
-Download noto-emoji-color-fonts from your distribution.
+Download noto-emoji-color-fonts from your distribution. Apparently this is what GitHub and other sites use, I didn't know you had to actually download it from apt or wherever until recently. XD
 
