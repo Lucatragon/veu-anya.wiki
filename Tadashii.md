@@ -1,4 +1,4 @@
-This page is dedicated to Tadashii.
+This page is dedicated to Tadashii. This page exists in this wiki to add awareness of the functionality inside of Veu Anya.
 
 ### What is Tadashii? 
 
@@ -17,3 +17,5 @@ You program in Tadashii using human-based operators, and this is something not e
 4. Alongside 3a, you must not be forced into declaring array information that already exists. This includes names, specified Byte limits (e.g. ByteMaxSizeTotal and ByteMinSizeEntry), and parameters.
   - This also includes disinitialization using kill methods and using nonexist methods. (More on that on another page)
     - An example is an array named Leaderboard could have its first eight entries uninitialized but its ninth entry is initialized. Tadashii must allow that. 
+5. Functions should have a stated name and purpose that ties into at least one of these arts: music, video and gaming, with a goal of all three. 
+  - This means for example, ``--time``, should be available in as many arts as possible, however some might not have a use for this command, in which case redundancy should and will be mediated.
