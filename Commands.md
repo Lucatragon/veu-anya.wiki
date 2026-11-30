@@ -174,4 +174,50 @@ DONE
 
 That's a long output function, but it outputs correctly. And that in the end is all that matters.
 
+# ``--query()``, with inputs ``note``, ``measure``, ``.num``, and ``.ofm``
+
+So this one is very interesting. WHAT DOES IT DO?
+
+There are two display modes in Anya's DAW: Advanced mode and Simple mode. This is strictly a Simple mode option, or Advanced under a function that is of type ``cast``, but you can still write plugins with it regardless of what viewing mode you are in. This plugin simply tells an instrument to play X note. 
+
+So... what... again, does it do? I haven't explained fully yet.
+
+Say you have a coordinated pattern of notes you want to play. Let's say it's every third note but repeat every measure. That on the map would go something like:
+
+```
+X00X00X0 X00X00X0 X00X00X0 X00X00X0
+```
+
+Now there is a way to simplify that, but it involves math. 
+
+The correct way to simplify it is:
+
+```
+!Instrument
+new Pattern "Drums every Third" dA (
+    output.True.if.this(--query(every 3 start @ 1 restart if.this(--query(--cto.note, base this.cto.Measure).output e= 1))[
+    instrument.Volume = normal, output.if.this(false)["0%".output]]
+    instrument.Data = iD1
+    instrument.Data.method = play.always loop
+) 
+...
+!Chart
+F0 0000 0000 0000 0000 0000 0000 0000 0000
+F1 dA
+F2 043E 031A 21D3 332A 101A 229A 3398 0191
+F3 etc...
+F4 etc...
+F5 etc...
+
+/* note that 'etc...' is not actually part of a chart */
+```
+
+### Why would you use this? 
+* In this case, it has saved 37 bytes of data, and in the case of a typical 80-measure song, that's about 3 KB of data saved.
+* In the case of songs with typically 6 to 12 factors, implementing this change can show ``!Chart`` savings of up to 80% or more if implemented correctly.
+
+### Why would you not use this? 
+* It makes your song repeat - ignore if your genre of music actually supports that change.
+* Sometimes, it's easier to actually make the instrument sound how you want it to than to query the timestamp and do all that for minimal changes in some cases.
+
 [I will edit this when more commands come to my head or when I see more need to fill the roster.]
