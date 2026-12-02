@@ -7,7 +7,7 @@ Note that if a codeblock contains ``.[]``, it accepts inputs, and those inputs m
 
 Variables and arrays in Tadashii are simply special markers (variables are NNNNNNNNN in class-10 and NNNNNNNNNNNNXXXX in class-16 (NNNNNNNNNNNNNNNN in class-16 preformed), arrays are LLXXXXXXXX in class-10 and LLLLLLXXXXXXXXXX in class-16 (LLXXXXXXXXXXXXXX in class-16 preformed) that are stored in two arrays: named "0000000000" ("0000000000000000" in class-16 and class-16 preformed) of type function (``fnr``), and "0101010101" ("0101010101010101" in class 16 and class 16 preformed) of type commandline down-line (``cdl``). 
 
-A sub-variable is called a slave in Tadashii. A sub-array is called a sleeve.
+A sub-variable is called a slave in Tadashii. A sub-array is called a sleeve. A variable that controls sub-variables is called a master in Tadashii. An array that controls sub-arrays or entries is called a repository.
 
 ### Initialization
 #### ``new`` ``allow.[]`` ``deny`` ``set`` <br>
